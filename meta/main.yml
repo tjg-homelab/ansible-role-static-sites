@@ -1,0 +1,30 @@
+---
+galaxy_info:
+  role_name: static_sites
+  author: rnissen
+  description: >-
+    Deploy static website content into web server document roots on Debian and
+    RedHat family systems. Manages content only — not web server / vhost config.
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: Ubuntu
+      versions:
+        - jammy
+        - noble
+    - name: EL
+      versions:
+        - "9"
+  galaxy_tags:
+    - web
+    - static
+    - html
+    - website
+    - apache
+    - nginx
+
+dependencies: []

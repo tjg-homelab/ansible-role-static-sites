@@ -1,0 +1,23 @@
+---
+# Owner/group applied to docroot directories and deployed files. Defaults to
+# the web server user on Debian/Ubuntu; override for RedHat (e.g. "apache").
+static_sites_owner: www-data
+static_sites_group: www-data
+
+# Permission modes for created directories and copied files.
+static_sites_dir_mode: "0755"
+static_sites_file_mode: "0644"
+
+# List of sites to deploy. Empty by default — define your sites in inventory.
+# Each item:
+#   name    — subdirectory under the role/playbook 'files/' dir holding the
+#             site's content (source of the copy)
+#   docroot — absolute path on the managed host to deploy into (destination)
+#   owner   — optional per-site owner override (falls back to static_sites_owner)
+#   group   — optional per-site group override (falls back to static_sites_group)
+#
+# Example:
+#   static_sites:
+#     - name: example.com
+#       docroot: /var/www/html/example.com
+static_sites: []

@@ -1,0 +1,25 @@
+---
+- name: Ensure docroot directories exist
+  become: true
+  ansible.builtin.file:
+    path: "{{ item.docroot }}"
+    state: directory
+    owner: "{{ item.owner | default(static_sites_owner) }}"
+    group: "{{ item.group | default(static_sites_group) }}"
+    mode: "{{ static_sites_dir_mode }}"
+  loop: "{{ static_sites }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Sync site files
+  become: true
+  ansible.builtin.copy:
+    src: "{{ item.name }}/"
+    dest: "{{ item.docroot }}/"
+    owner: "{{ item.owner | default(static_sites_owner) }}"
+    group: "{{ item.group | default(static_sites_group) }}"
+    mode: "{{ static_sites_file_mode }}"
+    directory_mode: "{{ static_sites_dir_mode }}"
+  loop: "{{ static_sites }}"
+  loop_control:
+    label: "{{ item.name }}"

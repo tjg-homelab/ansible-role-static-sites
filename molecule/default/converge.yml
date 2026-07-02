@@ -1,0 +1,19 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  pre_tasks:
+    # The web server user normally exists via the apache/nginx package; create
+    # it here so the role's ownership settings have a target in the container.
+    - name: Ensure web server group exists
+      ansible.builtin.group:
+        name: www-data
+        state: present
+    - name: Ensure web server user exists
+      ansible.builtin.user:
+        name: www-data
+        group: www-data
+        state: present
+        create_home: false
+  roles:
+    - role: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') | basename }}"

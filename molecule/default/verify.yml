@@ -1,0 +1,43 @@
+---
+- name: Verify
+  hosts: all
+  become: true
+  tasks:
+    - name: Stat docroot
+      ansible.builtin.stat:
+        path: /var/www/html/testsite
+      register: docroot
+
+    - name: Assert docroot exists with correct ownership and mode
+      ansible.builtin.assert:
+        that:
+          - docroot.stat.exists
+          - docroot.stat.isdir
+          - docroot.stat.pw_name == 'www-data'
+          - docroot.stat.gr_name == 'www-data'
+          - docroot.stat.mode == '0755'
+
+    - name: Stat deployed index.html
+      ansible.builtin.stat:
+        path: /var/www/html/testsite/index.html
+      register: index_html
+
+    - name: Assert index.html deployed with correct ownership and mode
+      ansible.builtin.assert:
+        that:
+          - index_html.stat.exists
+          - index_html.stat.isreg
+          - index_html.stat.pw_name == 'www-data'
+          - index_html.stat.mode == '0644'
+
+    - name: Stat nested asset (directory recursion)
+      ansible.builtin.stat:
+        path: /var/www/html/testsite/css/site.css
+      register: nested_asset
+
+    - name: Assert nested asset was deployed
+      ansible.builtin.assert:
+        that:
+          - nested_asset.stat.exists
+          - nested_asset.stat.isreg
+          - nested_asset.stat.pw_name == 'www-data'
